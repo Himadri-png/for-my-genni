@@ -1,0 +1,207 @@
+/* ==========================================================================
+   1. CORE CANVAS ARCHITECTURE & LAYOUT MARGIN FRAMING
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body, html {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background-color: #f0adad;
+}
+
+.page-margin-wrapper {
+    width: 100%;
+    height: 100vh;
+    padding: 25px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #f5d3d3;
+}
+
+.container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    max-width: 950px;
+    background-color: #f0adad;
+    border: 2px dashed #e49191;
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+/* ==========================================================================
+   2. INTERACTIVE ROUTING COMPONENT STATES
+   ========================================================================== */
+.page {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+    transition: opacity 0.35s ease-in-out;
+}
+
+.active { opacity: 1; z-index: 10; }
+.hidden { opacity: 0; z-index: 1; pointer-events: none; }
+
+.content-wrapper {
+    position: relative;
+    z-index: 20;
+    width: 100%;
+    max-width: 700px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+}
+
+/* ==========================================================================
+   3. BACKGROUND PHOTO PLACEMENTS WITH DENSE COLLAGE LAYERING
+   ========================================================================== */
+.sticker-grid {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 5;
+    pointer-events: none;
+}
+
+.sticker {
+    position: absolute;
+    width: 12vw;
+    max-width: 85px;
+    height: auto;
+    border-radius: 16px;
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.06);
+    transition: transform 0.3s ease;
+}
+
+/* Base Corner Anchors */
+.t1 { top: 4%; left: 4%; transform: rotate(-8deg); }
+.t2 { top: 4%; right: 4%; transform: rotate(6deg); }
+.t3 { bottom: 4%; left: 4%; transform: rotate(-5deg); }
+.t4 { bottom: 4%; right: 4%; transform: rotate(10deg); }
+
+/* Side Border Placements */
+.m-left { top: 44%; left: 2%; transform: rotate(14deg); }
+.m-right { top: 42%; right: 2%; transform: rotate(-12deg); }
+.sub-top { top: 2%; left: 46%; transform: rotate(4deg); }
+.sub-bottom { bottom: 2%; left: 46%; transform: rotate(-6deg); }
+
+/* Scattered Grid Spaces (Page 1 Layout) */
+.marked-top-left { top: 22%; left: 24%; transform: rotate(-11deg); }
+.marked-top-right { top: 21%; right: 24%; transform: rotate(13deg); }
+.marked-bottom-left { bottom: 20%; left: 25%; transform: rotate(9deg); }
+.marked-bottom-right { bottom: 21%; right: 26%; transform: rotate(-14deg); }
+
+/* Page 2 Left/Right Spacers */
+.dynamic-mid-left { top: 45%; left: 2%; transform: rotate(-15deg); opacity: 0.65; }
+.dynamic-mid-right { top: 48%; right: 2%; transform: rotate(11deg); opacity: 0.65; }
+
+/* Page 3 Mid-Lateral Clusters */
+.center-left-pop { top: 40%; left: 12%; transform: rotate(-15deg); }
+.center-right-pop { top: 40%; right: 12%; transform: rotate(15deg); }
+
+/* HORIZONTAL COORDINATES: Centered directly over and under the main text boxes */
+.mid-top-left { top: 12%; left: 34%; transform: rotate(-6deg); }
+.mid-top-right { top: 11%; right: 34%; transform: rotate(8deg); }
+.mid-bottom-left { bottom: 13%; left: 35%; transform: rotate(7deg); }
+.mid-bottom-right { bottom: 12%; right: 35%; transform: rotate(-9deg); }
+
+/* ==========================================================================
+   4. TEXT BUBBLE DESIGN SYSTEM (SCROLLBAR REMOVED & STATIC CODES)
+   ========================================================================== */
+.main-bubble {
+    border-radius: 28px;
+    width: 100%;
+    border: 3.5px solid #ffc2bd; 
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.09), 0 0 0 1px rgba(255, 194, 189, 0.3);
+}
+
+.p1-main { background-color: #f5968e; padding: 55px 35px; }
+.p1-main h1 {
+    font-family: 'Algerian', 'Georgia', serif;
+    color: #1a1a1a; font-size: 3.2rem; text-align: center;
+}
+
+.p2-main {
+    background-color: #f5968e; 
+    padding: 30px 40px;
+    /* Removed max-height constraints and scroll rules to make it static */
+    overflow: hidden; 
+}
+
+/* Hide scrollbars for any inner elements safely */
+.p2-main::-webkit-scrollbar {
+    display: none;
+}
+
+.p2-main p {
+    font-family: 'Baguet Script', 'Brush Script MT', cursive;
+    color: #000000; font-size: 1.25rem; line-height: 1.5; text-align: center;
+}
+
+.highlight-phrase { display: inline-block; padding: 2px 4px; }
+.red-text { color: #BD3131; }
+.font-bold { font-weight: bold; }
+.text-center-block { display: block; width: 100%; text-align: center; }
+.italic-dark { font-style: italic; color: #111111; }
+.quote { display: block; text-align: center; font-size: 1.4rem; font-weight: bold; margin-top: 20px; color: #000000; }
+
+/* ==========================================================================
+   5. NAVIGATION SYSTEMS DESIGN (UNIFIED GIANT BUTTON ARCHITECTURE)
+   ========================================================================== */
+.btn-bubble {
+    color: #ffffff; border: none; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    gap: 10px; font-weight: bold; transition: transform 0.2s;
+}
+
+.p1-btn {
+    background-color: #f27b70; font-family: 'Arial', sans-serif; font-size: 1.35rem;
+    padding: 18px 65px; border-radius: 28px; border: 3px solid #ff9b91;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.12);
+}
+
+.btn-bubble:hover, .btn-bubble:active { transform: scale(1.05); }
+
+.back-arrow-btn {
+    position: absolute; top: 20px; left: 20px; z-index: 30;
+    background-color: rgba(255, 255, 255, 0.85); color: #d65a4f;
+    border: 2px solid #ffc2bd; width: 40px; height: 40px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; font-weight: bold; cursor: pointer;
+}
+
+/* ==========================================================================
+   6. RESPONSIVE BREAKPOINT CALIBRATIONS
+   ========================================================================== */
+@media (max-width: 480px) {
+    .p1-main h1 { font-size: 2.1rem; }
+    .p2-main { padding: 20px 25px; }
+    .p2-main p { font-size: 1.05rem; line-height: 1.4; }
+    .sticker { width: 14vw; }
+    .p1-btn { font-size: 1.15rem; padding: 14px 45px; }
+    
+    .marked-top-left { top: 20%; left: 14%; }
+    .marked-top-right { top: 19%; right: 14%; }
+    .marked-bottom-left { bottom: 17%; left: 15%; }
+    .marked-bottom-right { bottom: 18%; right: 15%; }
+
+    .mid-top-left { top: 13%; left: 20%; }
+    .mid-top-right { top: 12%; right: 20%; }
+    .mid-bottom-left { bottom: 15%; left: 22%; }
+    .mid-bottom-right { bottom: 14%; right: 22%; }
+}
